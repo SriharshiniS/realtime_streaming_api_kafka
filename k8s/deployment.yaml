@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: streaming-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: streaming-api
+  template:
+    metadata:
+      labels:
+        app: streaming-api
+    spec:
+      containers:
+      - name: api
+        image: streaming-api:latest
+        ports:
+        - containerPort: 8000
